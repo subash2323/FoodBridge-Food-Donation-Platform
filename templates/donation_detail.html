@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ donation.title }}{% endblock %}
+{% block content %}
+<section class="container detail-page">
+  <a class="back-link" href="{{ url_for('browse_donations') }}">← Back to available food</a>
+  <div class="detail-grid">
+    <div class="detail-photo">{% if donation.image %}<img src="{{ url_for('uploaded_file', filename=donation.image) }}" alt="{{ donation.title }}">{% else %}<img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=85" alt="Food donation">{% endif %}</div>
+    <div class="detail-info"><span class="food-tag static-tag">{{ donation.category }}</span><h1>{{ donation.title }}</h1><p class="detail-description">{{ donation.description }}</p><div class="detail-facts"><div><small>AVAILABLE QUANTITY</small><strong>{{ donation.quantity }}</strong></div><div><small>ESTIMATED SERVINGS</small><strong>{{ donation.servings }} people</strong></div><div><small>LOCATION</small><strong>{{ donation.city }}</strong></div><div><small>COLLECT BY</small><strong>{{ donation.pickup_deadline|replace('T',' ') }}</strong></div></div><div class="safety-callout"><strong>Food handling information</strong><p>Prepared / packed: {{ donation.prepared_at|replace('T',' ') }}<br>Storage: {{ donation.storage }}<br>Allergens: {{ donation.allergens or 'Not specified by donor' }}</p></div><p class="detail-address"><strong>Pickup point</strong><br>{{ donation.address }}, {{ donation.city }}</p>
+    {% if current_user and current_user.role == 'ngo' %}
+      {% if current_user.verified and not already_requested and donation.status == 'Available' %}<form method="post" action="{{ url_for('request_donation', donation_id=donation.id) }}" class="request-box"><label>Message to donor <textarea name="message" rows="2" placeholder="Introduce your organization and collection plan..."></textarea></label><button class="btn btn-primary btn-full">Request this donation ↗</button></form>
+      {% elif already_requested %}<div class="notice notice-info">You've already requested this donation. Check your dashboard for updates.</div>
+      {% elif not current_user.verified %}<div class="notice notice-warning">Your NGO account must be verified before you can request donations.</div>{% endif %}
+    {% elif not current_user %}<a class="btn btn-primary btn-full" href="{{ url_for('login') }}">Log in as an NGO to request</a>
+    {% elif current_user.role == 'donor' and current_user.id == donation.donor_id %}<a class="btn btn-soft btn-full" href="{{ url_for('dashboard') }}">Manage your listing</a>{% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

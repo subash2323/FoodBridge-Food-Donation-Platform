@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Donor dashboard{% endblock %}
+{% block content %}
+<section class="dashboard-page container">
+  <div class="dashboard-heading"><div><span class="eyebrow">DONOR WORKSPACE</span><h1>Your good work, <em>in motion.</em></h1><p>Manage your food listings and respond to community requests.</p></div><a class="btn btn-primary" href="{{ url_for('new_donation') }}">＋ Add a donation</a></div>
+  <div class="dashboard-stats"><div class="mini-stat"><span>YOUR LISTINGS</span><strong>{{ donations|length }}</strong></div><div class="mini-stat"><span>AVAILABLE</span><strong>{{ donations|selectattr('status','equalto','Available')|list|length }}</strong></div><div class="mini-stat"><span>COMPLETED</span><strong>{{ donations|selectattr('status','equalto','Collected')|list|length }}</strong></div></div>
+  <div class="panel"><div class="panel-heading"><div><h2>Your donations</h2><p>Keep your listings up to date.</p></div></div>
+    {% if donations %}
+      <div class="table-wrap"><table><thead><tr><th>Food</th><th>Servings</th><th>Pickup deadline</th><th>Status</th><th>Action</th></tr></thead><tbody>
+      {% for item in donations %}<tr><td><strong>{{ item.title }}</strong><small>{{ item.city }} · {{ item.category }}</small></td><td>{{ item.servings }}</td><td>{{ item.pickup_deadline|replace('T',' ') }}</td><td><span class="status status-{{ item.status|lower }}">{{ item.status }}</span></td><td><a class="table-link" href="{{ url_for('donation_detail', donation_id=item.id) }}">View</a>{% if item.status not in ['Collected','Removed'] %}<form class="inline-form" method="post" action="{{ url_for('delete_donation', donation_id=item.id) }}" data-confirm="Remove this donation listing?"><button class="table-danger">Remove</button></form>{% endif %}</td></tr>{% endfor %}
+      </tbody></table></div>
+    {% else %}<div class="empty-state compact"><span>✳</span><h3>Your first donation starts here.</h3><p>List surplus food and help it reach someone who needs it.</p><a class="btn btn-primary" href="{{ url_for('new_donation') }}">Add your first donation</a></div>{% endif %}
+  </div>
+  <div class="panel"><div class="panel-heading"><div><h2>Incoming requests</h2><p>Review requests from verified community organizations.</p></div></div>
+    {% if requests %}
+      <div class="table-wrap"><table><thead><tr><th>Donation</th><th>Organization</th><th>Requested</th><th>Status</th><th>Decision</th></tr></thead><tbody>
+      {% for item in requests %}<tr><td><strong>{{ item.title }}</strong><small>{{ item.city }}</small></td><td>{{ item.ngo_organization or item.ngo_name }}</td><td>{{ item.created_at }}</td><td><span class="status status-{{ item.status|lower }}">{{ item.status }}</span></td><td>
+        {% if item.status == 'Pending' %}
+          <form class="inline-form" method="post" action="{{ url_for('decide_request', request_id=item.id) }}"><input type="hidden" name="decision" value="Approved"><button class="table-link">Approve</button></form>
+          <form class="inline-form" method="post" action="{{ url_for('decide_request', request_id=item.id) }}"><input type="hidden" name="decision" value="Rejected"><button class="table-danger">Reject</button></form>
+        {% elif item.status == 'Approved' %}
+          <form method="post" action="{{ url_for('mark_collected', request_id=item.id) }}"><button class="table-link">Mark collected</button></form>
+        {% else %}<span class="muted-note">—</span>{% endif %}
+      </td></tr>{% endfor %}
+      </tbody></table></div>
+    {% else %}<p class="muted-note">No organizations have requested your donations yet.</p>{% endif %}
+  </div>
+</section>
+{% endblock %}

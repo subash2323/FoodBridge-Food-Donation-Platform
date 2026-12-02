@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Create account' if mode == 'register' else 'Welcome back' }}{% endblock %}
+{% block content %}
+<section class="auth-section container">
+  <div class="auth-aside"><span class="eyebrow eyebrow-light">A community with purpose</span><h1>{{ 'Make sharing' if mode == 'register' else 'Good to see' }}<br><em>{{ 'your superpower.' if mode == 'register' else 'you again.' }}</em></h1><p>{{ 'Create your account and help good food find the people who need it.' if mode == 'register' else 'Log in to manage donations, find food and keep your community moving.' }}</p><div class="auth-quote">“No one can do everything, but everyone can do something.”</div></div>
+  <div class="auth-card"><div class="auth-card-head"><span class="eyebrow">{{ 'GET STARTED' if mode == 'register' else 'YOUR FOODBRIDGE ACCOUNT' }}</span><h2>{{ 'Create an account' if mode == 'register' else 'Welcome back' }}</h2><p>{{ 'Choose how you would like to take part.' if mode == 'register' else 'Enter your details to continue.' }}</p></div>
+    <form method="post" class="form-stack">
+      {% if mode == 'register' %}
+        <label>Full name<input name="name" required placeholder="Your name" value="{{ request.form.get('name','') }}"></label>
+        <label>Email address<input type="email" name="email" required placeholder="you@example.com" value="{{ request.form.get('email','') }}"></label>
+        <label>I want to join as<select name="role" id="accountRole"><option value="donor">Food donor</option><option value="ngo">NGO / community receiver</option></select></label>
+        <label id="organizationField" class="hidden">Organization name<input name="organization" placeholder="Your registered organization"></label>
+        <label>Phone number <span class="optional">(optional)</span><input name="phone" placeholder="Contact number"></label>
+        <label>Address / area <span class="optional">(optional)</span><input name="address" placeholder="Your area or address"></label>
+        <label>Password<input type="password" name="password" required minlength="8" placeholder="At least 8 characters"></label>
+        <p class="form-hint">NGO accounts need admin verification before requesting food.</p>
+        <button class="btn btn-primary btn-full" type="submit">Create my account ↗</button>
+        <p class="auth-switch">Already part of FoodBridge? <a href="{{ url_for('login') }}">Log in</a></p>
+      {% else %}
+        <label>Email address<input type="email" name="email" required placeholder="you@example.com" autocomplete="email"></label>
+        <label>Password<input type="password" name="password" required placeholder="Your password" autocomplete="current-password"></label>
+        <button class="btn btn-primary btn-full" type="submit">Log in to FoodBridge ↗</button>
+        <p class="auth-switch">New to FoodBridge? <a href="{{ url_for('register') }}">Create an account</a></p>
+      {% endif %}
+    </form>
+  </div>
+</section>
+{% endblock %}

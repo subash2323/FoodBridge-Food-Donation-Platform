@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}List a food donation{% endblock %}
+{% block content %}
+<section class="form-page container">
+  <div class="form-intro"><span class="eyebrow">SHARE SOMETHING GOOD</span><h1>List a food <em>donation.</em></h1><p>A few details help community organizations decide whether your food is a safe and suitable match.</p><div class="safety-callout"><strong>Food safety first</strong><p>Only list food that has been safely handled and stored. Be accurate about preparation time, storage and allergens. Do not donate food that is spoiled or unsafe.</p></div></div>
+  <form class="panel donation-form" method="post" enctype="multipart/form-data">
+    <div class="form-section-title"><span>01</span><div><h2>About the food</h2><p>Tell receivers what you're sharing.</p></div></div>
+    <div class="form-grid"><label>Food name *<input name="title" required placeholder="e.g. Vegetable rice meal"></label><label>Category *<select name="category" required><option value="">Choose a category</option>{% for cat in ['Prepared meals','Bakery','Fruits & vegetables','Packaged food','Dairy','Other'] %}<option>{{ cat }}</option>{% endfor %}</select></label><label class="full-field">Description *<textarea name="description" rows="3" required placeholder="Describe the food, ingredients and condition..."></textarea></label><label>Quantity *<input name="quantity" required placeholder="e.g. 5 large containers"></label><label>Estimated servings *<input type="number" name="servings" min="1" required placeholder="e.g. 20"></label></div>
+    <div class="form-section-title"><span>02</span><div><h2>Food safety & timing</h2><p>Help receivers plan a safe collection.</p></div></div>
+    <div class="form-grid"><label>Prepared / packed at *<input type="datetime-local" name="prepared_at" required></label><label>Collect by *<input type="datetime-local" name="pickup_deadline" required></label><label>Storage condition *<select name="storage" required><option value="">Choose storage</option><option>Hot / temperature controlled</option><option>Refrigerated</option><option>Frozen</option><option>Room temperature</option></select></label><label>Known allergens <span class="optional">(if any)</span><input name="allergens" placeholder="e.g. peanuts, dairy, gluten"></label></div>
+    <div class="form-section-title"><span>03</span><div><h2>Pickup details</h2><p>Where can the food be collected?</p></div></div>
+    <div class="form-grid"><label class="full-field">Pickup address *<input name="address" required placeholder="Street, building or landmark"></label><label>City / area *<input name="city" required placeholder="e.g. Sivakasi"></label><label>Food photo <span class="optional">(optional, max 4 MB)</span><input type="file" name="image" id="foodImage" accept=".png,.jpg,.jpeg,.webp,image/*"><span class="field-hint">PNG, JPG or WEBP</span></label></div>
+    <div class="image-preview-wrap hidden" id="previewWrap"><img id="imagePreview" alt="Selected food preview"><button type="button" class="text-button" id="removePreview">Remove photo</button></div>
+    <div class="form-actions"><a class="btn btn-soft" href="{{ url_for('dashboard') }}">Cancel</a><button class="btn btn-primary btn-large" type="submit">Publish donation ↗</button></div>
+  </form>
+</section>
+{% endblock %}

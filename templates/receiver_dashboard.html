@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Receiver dashboard{% endblock %}
+{% block content %}
+<section class="dashboard-page container">
+  <div class="dashboard-heading"><div><span class="eyebrow">COMMUNITY PARTNER WORKSPACE</span><h1>Welcome, <em>{{ current_user.organization or current_user.name }}.</em></h1><p>Find local food and keep track of your requests.</p></div><a class="btn btn-primary" href="{{ url_for('browse_donations') }}">Find available food ↗</a></div>
+  {% if not current_user.verified %}<div class="notice notice-warning"><strong>Verification pending.</strong> An administrator needs to verify your organization before you can request donations. You can still browse available food.</div>{% endif %}
+  <div class="panel"><div class="panel-heading"><div><h2>Your food requests</h2><p>Track the status of every request.</p></div></div>
+  {% if requests %}<div class="table-wrap"><table><thead><tr><th>Donation</th><th>Location</th><th>Requested</th><th>Status</th><th>Action</th></tr></thead><tbody>
+  {% for item in requests %}<tr><td><strong>{{ item.title }}</strong></td><td>{{ item.city }}</td><td>{{ item.created_at }}</td><td><span class="status status-{{ item.status|lower }}">{{ item.status }}</span></td><td>{% if item.status == 'Approved' %}<form method="post" action="{{ url_for('mark_collected', request_id=item.id) }}"><button class="table-link">Mark collected</button></form>{% else %}<span class="muted-note">—</span>{% endif %}</td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<div class="empty-state compact"><span>♡</span><h3>No requests yet</h3><p>Explore available donations and request food that suits your community.</p><a class="btn btn-primary" href="{{ url_for('browse_donations') }}">Browse food</a></div>{% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Rescue food. Share hope.{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> A little good goes a long way</span>
+      <h1>Good food deserves<br><em>a second chance.</em></h1>
+      <p class="hero-lead">We connect surplus food from local businesses and communities with organizations that can get it to people who need it.</p>
+      <div class="hero-actions"><a class="btn btn-primary btn-large" href="{{ url_for('register') }}">Start sharing food <span>↗</span></a><a class="btn btn-light btn-large" href="{{ url_for('browse_donations') }}">Explore donations</a></div>
+      <div class="hero-note"><span class="avatar-stack"><i>♥</i><i>✳</i><i>●</i></span><span>Small actions. Meaningful impact.</span></div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-photo"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=85" alt="Fresh prepared food ready to share"></div>
+      <div class="floating-card floating-top"><span class="float-icon">✳</span><div><strong>Share what you can</strong><small>Every meal matters</small></div></div>
+      <div class="floating-card floating-bottom"><span class="float-check">✓</span><div><strong>From surplus to support</strong><small>Local food. Local impact.</small></div></div>
+      <div class="hero-orbit"></div>
+    </div>
+  </div>
+</section>
+
+<section class="impact-strip">
+  <div class="container impact-grid">
+    <div><span class="impact-number">{{ stats.donations }}</span><span class="impact-label">Food listings</span></div>
+    <div><span class="impact-number">{{ stats.servings }}</span><span class="impact-label">Potential servings listed</span></div>
+    <div><span class="impact-number">{{ stats.partners }}</span><span class="impact-label">Verified NGO partners</span></div>
+    <div class="impact-message"><span class="impact-spark">✳</span><span>Better together,<br><strong>one meal at a time.</strong></span></div>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="section-heading"><div><span class="eyebrow">How it works</span><h2>Good food. <em>Good people.</em><br>One simple connection.</h2></div><p>FoodBridge makes it easier to share surplus food safely and thoughtfully with your local community.</p></div>
+  <div class="steps-grid">
+    <article class="step-card"><span class="step-no">01</span><div class="step-icon peach">↗</div><h3>List a donation</h3><p>Donors share what food is available, how much there is and when it can be collected.</p></article>
+    <article class="step-card"><span class="step-no">02</span><div class="step-icon mint">⌕</div><h3>Find a match</h3><p>Verified community organizations discover available food near their location.</p></article>
+    <article class="step-card"><span class="step-no">03</span><div class="step-icon lavender">♡</div><h3>Collect & share</h3><p>Coordinate collection and help good food reach people instead of going to waste.</p></article>
+  </div>
+</section>
+
+<section class="section featured-section">
+  <div class="container">
+    <div class="section-heading"><div><span class="eyebrow">Fresh opportunities</span><h2>Food waiting for <em>a new home.</em></h2></div><a class="text-link" href="{{ url_for('browse_donations') }}">View all donations ↗</a></div>
+    {% if donations %}
+      <div class="food-grid">
+      {% for item in donations %}
+        <article class="food-card">
+          <a class="food-image" href="{{ url_for('donation_detail', donation_id=item.id) }}">
+            {% if item.image %}<img src="{{ url_for('uploaded_file', filename=item.image) }}" alt="{{ item.title }}">
+            {% else %}<img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Food donation">{% endif %}
+            <span class="food-tag">{{ item.category }}</span>
+          </a>
+          <div class="food-card-body"><div class="food-meta"><span>⌖ {{ item.city }}</span><span>{{ item.servings }} servings</span></div><h3><a href="{{ url_for('donation_detail', donation_id=item.id) }}">{{ item.title }}</a></h3><p>{{ item.description|truncate(95) }}</p><div class="food-card-bottom"><span>By {{ item.donor_name }}</span><a href="{{ url_for('donation_detail', donation_id=item.id) }}">Details ↗</a></div></div>
+        </article>
+      {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><span>✳</span><h3>The first good thing starts here.</h3><p>No donations have been listed yet. Be the first to share food with your community.</p><a class="btn btn-primary" href="{{ url_for('register') }}">Become a donor</a></div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="cta-section container"><div class="cta-card"><div><span class="eyebrow eyebrow-light">Be part of the change</span><h2>Have extra food?<br><em>Someone could use it.</em></h2><p>Join local donors and community organizations making food recovery happen.</p><a class="btn btn-white btn-large" href="{{ url_for('register') }}">Join the FoodBridge community ↗</a></div><div class="cta-art"><span>✳</span><span>♡</span><span>✳</span><div class="cta-circle">GOOD<br>FOOD<br><b>GOOD</b><br>FUTURE</div></div></div></section>
+{% endblock %}

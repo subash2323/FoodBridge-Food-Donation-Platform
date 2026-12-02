@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Find available food{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">FOOD RESCUE BOARD</span><h1>Find food worth <em>sharing.</em></h1><p>Explore available donations from your local community.</p></div></section>
+<section class="container browse-page">
+  <form class="filter-bar" method="get"><div class="search-field"><span>⌕</span><input name="q" value="{{ search }}" placeholder="Search food, description..."></div><input name="city" value="{{ city }}" placeholder="City or area"><select name="category"><option value="">All categories</option>{% for cat in ['Prepared meals','Bakery','Fruits & vegetables','Packaged food','Dairy','Other'] %}<option value="{{ cat }}" {% if category==cat %}selected{% endif %}>{{ cat }}</option>{% endfor %}</select><button class="btn btn-primary">Search</button><a class="btn btn-soft" href="{{ url_for('browse_donations') }}">Reset</a></form>
+  <div class="results-heading"><strong>{{ donations|length }} donation{{ '' if donations|length == 1 else 's' }} available</strong><span>Only listings with an active collection deadline are shown.</span></div>
+  {% if donations %}<div class="food-grid">
+    {% for item in donations %}<article class="food-card">
+      <a class="food-image" href="{{ url_for('donation_detail', donation_id=item.id) }}">{% if item.image %}<img src="{{ url_for('uploaded_file', filename=item.image) }}" alt="{{ item.title }}">{% else %}<img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Food donation">{% endif %}<span class="food-tag">{{ item.category }}</span></a>
+      <div class="food-card-body"><div class="food-meta"><span>⌖ {{ item.city }}</span><span>{{ item.servings }} servings</span></div><h3><a href="{{ url_for('donation_detail', donation_id=item.id) }}">{{ item.title }}</a></h3><p>{{ item.description|truncate(100) }}</p><div class="food-card-bottom"><span>By {{ item.donor_name }}</span><a href="{{ url_for('donation_detail', donation_id=item.id) }}">View details ↗</a></div></div>
+    </article>{% endfor %}
+  </div>{% else %}<div class="empty-state"><span>⌕</span><h3>No matching donations</h3><p>Try another search or clear your filters to see all available food.</p><a class="btn btn-soft" href="{{ url_for('browse_donations') }}">Clear filters</a></div>{% endif %}
+</section>
+{% endblock %}
